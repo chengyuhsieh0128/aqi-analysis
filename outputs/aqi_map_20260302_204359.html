@@ -1,0 +1,2904 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_c352abdb9f6924f6644ce37fe14abe51 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    
+    
+    <div style="position: fixed; 
+                bottom: 50px; left: 50px; width: 200px; height: 150px; 
+                background-color: white; border:2px solid grey; z-index:9999; 
+                font-size:14px; padding: 10px">
+    <h4>AQI 空氣品質指標</h4>
+    <p><i class="fa fa-circle" style="color:#00E400"></i> 0-50 良好</p>
+    <p><i class="fa fa-circle" style="color:#FFFF00"></i> 51-100 普通</p>
+    <p><i class="fa fa-circle" style="color:#FF0000"></i> 101+ 不健康</p>
+    </div>
+    
+    
+            <div class="folium-map" id="map_c352abdb9f6924f6644ce37fe14abe51" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_c352abdb9f6924f6644ce37fe14abe51 = L.map(
+                "map_c352abdb9f6924f6644ce37fe14abe51",
+                {
+                    center: [24.017084060357142, 120.81351963095238],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 8,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_d06f45684199c41095e2ea105ef2e4eb = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_d06f45684199c41095e2ea105ef2e4eb.addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+            var circle_marker_f4e2344930749e4843d4ac5c1c5b6ae3 = L.circleMarker(
+                [25.129167, 121.760056],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_41d5ed063f08a0b3f143657497425469 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8b1a8d50110ecd46de1c97b7dcd56288 = $(`<div id="html_8b1a8d50110ecd46de1c97b7dcd56288" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">基隆</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 基隆市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     40                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_41d5ed063f08a0b3f143657497425469.setContent(html_8b1a8d50110ecd46de1c97b7dcd56288);
+            
+        
+
+        circle_marker_f4e2344930749e4843d4ac5c1c5b6ae3.bindPopup(popup_41d5ed063f08a0b3f143657497425469)
+        ;
+
+        
+    
+    
+            circle_marker_f4e2344930749e4843d4ac5c1c5b6ae3.bindTooltip(
+                `<div>
+                     基隆 - AQI: 40
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a5dc0f2a5b68a3ecc57447af9b1ed645 = L.circleMarker(
+                [25.06624, 121.64081],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_4309e35dfc2cd9fa176197f95eeb72e8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_989898bf873f89df75191fe8ddbbf55f = $(`<div id="html_989898bf873f89df75191fe8ddbbf55f" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">汐止</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 新北市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     52                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_4309e35dfc2cd9fa176197f95eeb72e8.setContent(html_989898bf873f89df75191fe8ddbbf55f);
+            
+        
+
+        circle_marker_a5dc0f2a5b68a3ecc57447af9b1ed645.bindPopup(popup_4309e35dfc2cd9fa176197f95eeb72e8)
+        ;
+
+        
+    
+    
+            circle_marker_a5dc0f2a5b68a3ecc57447af9b1ed645.bindTooltip(
+                `<div>
+                     汐止 - AQI: 52
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7bf33d453f6376922d7cc4163f1e1812 = L.circleMarker(
+                [24.977222, 121.537778],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_5bb84e4dff9c2260fcec5c1af68b3f6a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4f42d6177c0f434dbf823690504cd598 = $(`<div id="html_4f42d6177c0f434dbf823690504cd598" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">新店</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 新北市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     58                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_5bb84e4dff9c2260fcec5c1af68b3f6a.setContent(html_4f42d6177c0f434dbf823690504cd598);
+            
+        
+
+        circle_marker_7bf33d453f6376922d7cc4163f1e1812.bindPopup(popup_5bb84e4dff9c2260fcec5c1af68b3f6a)
+        ;
+
+        
+    
+    
+            circle_marker_7bf33d453f6376922d7cc4163f1e1812.bindTooltip(
+                `<div>
+                     新店 - AQI: 58
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8bda6f9fc5ab2a53c15d74b3b7265b24 = L.circleMarker(
+                [24.982528, 121.451861],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_9c99f3e3b3bc046ce51e221b3bcfe0a5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a0e23c18f96bb164a0d4a9eb989b6a97 = $(`<div id="html_a0e23c18f96bb164a0d4a9eb989b6a97" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">土城</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 新北市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     52                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_9c99f3e3b3bc046ce51e221b3bcfe0a5.setContent(html_a0e23c18f96bb164a0d4a9eb989b6a97);
+            
+        
+
+        circle_marker_8bda6f9fc5ab2a53c15d74b3b7265b24.bindPopup(popup_9c99f3e3b3bc046ce51e221b3bcfe0a5)
+        ;
+
+        
+    
+    
+            circle_marker_8bda6f9fc5ab2a53c15d74b3b7265b24.bindTooltip(
+                `<div>
+                     土城 - AQI: 52
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d610d2f38536ee87cfede113a863cdf2 = L.circleMarker(
+                [25.012972, 121.458667],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_e5baf5ab4be7867aef4978cf8f68b2c8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_dbb7297e1eede427cce9477b466037ec = $(`<div id="html_dbb7297e1eede427cce9477b466037ec" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">板橋</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 新北市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     61                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_e5baf5ab4be7867aef4978cf8f68b2c8.setContent(html_dbb7297e1eede427cce9477b466037ec);
+            
+        
+
+        circle_marker_d610d2f38536ee87cfede113a863cdf2.bindPopup(popup_e5baf5ab4be7867aef4978cf8f68b2c8)
+        ;
+
+        
+    
+    
+            circle_marker_d610d2f38536ee87cfede113a863cdf2.bindTooltip(
+                `<div>
+                     板橋 - AQI: 61
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1ce8410d0a2f8bab532d5198028a1070 = L.circleMarker(
+                [25.037972, 121.4325],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_dfa64f01954b2254e5029f5558df0d4b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e72c0b0e725c095a226d9383c075a05b = $(`<div id="html_e72c0b0e725c095a226d9383c075a05b" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">新莊</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 新北市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     53                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_dfa64f01954b2254e5029f5558df0d4b.setContent(html_e72c0b0e725c095a226d9383c075a05b);
+            
+        
+
+        circle_marker_1ce8410d0a2f8bab532d5198028a1070.bindPopup(popup_dfa64f01954b2254e5029f5558df0d4b)
+        ;
+
+        
+    
+    
+            circle_marker_1ce8410d0a2f8bab532d5198028a1070.bindTooltip(
+                `<div>
+                     新莊 - AQI: 53
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2a1398603a5a54a49c3e4dd879f3dd92 = L.circleMarker(
+                [25.06895, 121.481028],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_43b2e7eb78dbacbb9dd114b21b1b4abb = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ce0fb1f732f59d843df29d87325fbc16 = $(`<div id="html_ce0fb1f732f59d843df29d87325fbc16" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">菜寮</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 新北市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     55                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_43b2e7eb78dbacbb9dd114b21b1b4abb.setContent(html_ce0fb1f732f59d843df29d87325fbc16);
+            
+        
+
+        circle_marker_2a1398603a5a54a49c3e4dd879f3dd92.bindPopup(popup_43b2e7eb78dbacbb9dd114b21b1b4abb)
+        ;
+
+        
+    
+    
+            circle_marker_2a1398603a5a54a49c3e4dd879f3dd92.bindTooltip(
+                `<div>
+                     菜寮 - AQI: 55
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_73b5c9337bbc01f85e342904900d19af = L.circleMarker(
+                [25.07798949, 121.36548982],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_36350c2b6ad27f6bfad4cf6b78da8511 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b3af30a2828a7141f6784ea0a547b9fd = $(`<div id="html_b3af30a2828a7141f6784ea0a547b9fd" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">林口</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 新北市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     40                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_36350c2b6ad27f6bfad4cf6b78da8511.setContent(html_b3af30a2828a7141f6784ea0a547b9fd);
+            
+        
+
+        circle_marker_73b5c9337bbc01f85e342904900d19af.bindPopup(popup_36350c2b6ad27f6bfad4cf6b78da8511)
+        ;
+
+        
+    
+    
+            circle_marker_73b5c9337bbc01f85e342904900d19af.bindTooltip(
+                `<div>
+                     林口 - AQI: 40
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2bb945babf3b7dc9b0156681674969aa = L.circleMarker(
+                [25.1645, 121.449239],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_140f2b41706bbe07c7a311d93cd4ac78 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_386b0f78b72229b9d8c8738e66cc88c7 = $(`<div id="html_386b0f78b72229b9d8c8738e66cc88c7" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">淡水</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 新北市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     47                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_140f2b41706bbe07c7a311d93cd4ac78.setContent(html_386b0f78b72229b9d8c8738e66cc88c7);
+            
+        
+
+        circle_marker_2bb945babf3b7dc9b0156681674969aa.bindPopup(popup_140f2b41706bbe07c7a311d93cd4ac78)
+        ;
+
+        
+    
+    
+            circle_marker_2bb945babf3b7dc9b0156681674969aa.bindTooltip(
+                `<div>
+                     淡水 - AQI: 47
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c9dc2c1d4e7cd10537d19840a779d288 = L.circleMarker(
+                [25.10334003, 121.51666356],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_9381b03a914334ff438970ea2ba4108f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8d6bbc47485b0323d46d0b1cbb411123 = $(`<div id="html_8d6bbc47485b0323d46d0b1cbb411123" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">士林</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 臺北市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     40                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_9381b03a914334ff438970ea2ba4108f.setContent(html_8d6bbc47485b0323d46d0b1cbb411123);
+            
+        
+
+        circle_marker_c9dc2c1d4e7cd10537d19840a779d288.bindPopup(popup_9381b03a914334ff438970ea2ba4108f)
+        ;
+
+        
+    
+    
+            circle_marker_c9dc2c1d4e7cd10537d19840a779d288.bindTooltip(
+                `<div>
+                     士林 - AQI: 40
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_abf987b20bc04328846b510e6787d0ba = L.circleMarker(
+                [25.062361, 121.526528],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_07e142188e9b916b99e0ca4e1d441fe4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ed74b1ae0e1a8451d1b00c1f490b8c48 = $(`<div id="html_ed74b1ae0e1a8451d1b00c1f490b8c48" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">中山</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 臺北市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     65                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_07e142188e9b916b99e0ca4e1d441fe4.setContent(html_ed74b1ae0e1a8451d1b00c1f490b8c48);
+            
+        
+
+        circle_marker_abf987b20bc04328846b510e6787d0ba.bindPopup(popup_07e142188e9b916b99e0ca4e1d441fe4)
+        ;
+
+        
+    
+    
+            circle_marker_abf987b20bc04328846b510e6787d0ba.bindTooltip(
+                `<div>
+                     中山 - AQI: 65
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_68947347b89b85ac0091c1c1443a9cec = L.circleMarker(
+                [25.046503, 121.507972],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_3a2ec725b420eec75a314a38dd0280a8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a76adc43d2f09e261fe59492d0f07d77 = $(`<div id="html_a76adc43d2f09e261fe59492d0f07d77" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">萬華</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 臺北市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     54                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_3a2ec725b420eec75a314a38dd0280a8.setContent(html_a76adc43d2f09e261fe59492d0f07d77);
+            
+        
+
+        circle_marker_68947347b89b85ac0091c1c1443a9cec.bindPopup(popup_3a2ec725b420eec75a314a38dd0280a8)
+        ;
+
+        
+    
+    
+            circle_marker_68947347b89b85ac0091c1c1443a9cec.bindTooltip(
+                `<div>
+                     萬華 - AQI: 54
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_db2001f0b5bb736fd3eba5049a73ca4a = L.circleMarker(
+                [25.020608, 121.529556],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_58bd4f9f89a46900db7c7ccd13b359d3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_002f8d6850dd621acae6b387f5f7754a = $(`<div id="html_002f8d6850dd621acae6b387f5f7754a" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">古亭</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 臺北市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     46                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_58bd4f9f89a46900db7c7ccd13b359d3.setContent(html_002f8d6850dd621acae6b387f5f7754a);
+            
+        
+
+        circle_marker_db2001f0b5bb736fd3eba5049a73ca4a.bindPopup(popup_58bd4f9f89a46900db7c7ccd13b359d3)
+        ;
+
+        
+    
+    
+            circle_marker_db2001f0b5bb736fd3eba5049a73ca4a.bindTooltip(
+                `<div>
+                     古亭 - AQI: 46
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_09f6e131af7300a0e4a4e1c033035351 = L.circleMarker(
+                [25.05, 121.578611],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_4b451f8f231714584168c7a86399b2ae = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_20d2d0b451fed47b62e4238f3f901cbd = $(`<div id="html_20d2d0b451fed47b62e4238f3f901cbd" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">松山</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 臺北市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     59                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_4b451f8f231714584168c7a86399b2ae.setContent(html_20d2d0b451fed47b62e4238f3f901cbd);
+            
+        
+
+        circle_marker_09f6e131af7300a0e4a4e1c033035351.bindPopup(popup_4b451f8f231714584168c7a86399b2ae)
+        ;
+
+        
+    
+    
+            circle_marker_09f6e131af7300a0e4a4e1c033035351.bindTooltip(
+                `<div>
+                     松山 - AQI: 59
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9a8e18ce0c2cfa19454d0aa4d7a10a44 = L.circleMarker(
+                [25.06331455, 121.51342074],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_85af3897e051c240cc860d9176c94939 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a7001719caae24b763900743cbed02ca = $(`<div id="html_a7001719caae24b763900743cbed02ca" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">大同</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 臺北市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     59                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_85af3897e051c240cc860d9176c94939.setContent(html_a7001719caae24b763900743cbed02ca);
+            
+        
+
+        circle_marker_9a8e18ce0c2cfa19454d0aa4d7a10a44.bindPopup(popup_85af3897e051c240cc860d9176c94939)
+        ;
+
+        
+    
+    
+            circle_marker_9a8e18ce0c2cfa19454d0aa4d7a10a44.bindTooltip(
+                `<div>
+                     大同 - AQI: 59
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1ff45b82680835bebc2744c3f49eef74 = L.circleMarker(
+                [24.9947107, 121.30500531],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_117f70c66d883f1044dda7416372fb8c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_416fc01529cb1dea3d3444c973ab44e7 = $(`<div id="html_416fc01529cb1dea3d3444c973ab44e7" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">桃園</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 桃園市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     60                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_117f70c66d883f1044dda7416372fb8c.setContent(html_416fc01529cb1dea3d3444c973ab44e7);
+            
+        
+
+        circle_marker_1ff45b82680835bebc2744c3f49eef74.bindPopup(popup_117f70c66d883f1044dda7416372fb8c)
+        ;
+
+        
+    
+    
+            circle_marker_1ff45b82680835bebc2744c3f49eef74.bindTooltip(
+                `<div>
+                     桃園 - AQI: 60
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_18344b7500c2b7e09e836df5a7598f57 = L.circleMarker(
+                [25.06100357, 121.20251473],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_029cc9b060487bac81030fd555d54d16 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_787afb259643c82e119c879f831e94fa = $(`<div id="html_787afb259643c82e119c879f831e94fa" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">大園</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 桃園市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     41                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_029cc9b060487bac81030fd555d54d16.setContent(html_787afb259643c82e119c879f831e94fa);
+            
+        
+
+        circle_marker_18344b7500c2b7e09e836df5a7598f57.bindPopup(popup_029cc9b060487bac81030fd555d54d16)
+        ;
+
+        
+    
+    
+            circle_marker_18344b7500c2b7e09e836df5a7598f57.bindTooltip(
+                `<div>
+                     大園 - AQI: 41
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e22963474854f468c6bdd2769367ec1a = L.circleMarker(
+                [25.03556747, 121.08283092],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_9a4530a49a46fe04b6db3222369b628e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_74806f2da11d449a0e9ea954b01a01d4 = $(`<div id="html_74806f2da11d449a0e9ea954b01a01d4" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">觀音</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 桃園市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     44                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_9a4530a49a46fe04b6db3222369b628e.setContent(html_74806f2da11d449a0e9ea954b01a01d4);
+            
+        
+
+        circle_marker_e22963474854f468c6bdd2769367ec1a.bindPopup(popup_9a4530a49a46fe04b6db3222369b628e)
+        ;
+
+        
+    
+    
+            circle_marker_e22963474854f468c6bdd2769367ec1a.bindTooltip(
+                `<div>
+                     觀音 - AQI: 44
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2cb7fd165069c44baff1fb8030917dd6 = L.circleMarker(
+                [24.952786, 121.203986],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_146d1fe0582003666585c2e9f8f7ceee = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a5778d43214e0a293940002bd6fffc2e = $(`<div id="html_a5778d43214e0a293940002bd6fffc2e" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">平鎮</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 桃園市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     62                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_146d1fe0582003666585c2e9f8f7ceee.setContent(html_a5778d43214e0a293940002bd6fffc2e);
+            
+        
+
+        circle_marker_2cb7fd165069c44baff1fb8030917dd6.bindPopup(popup_146d1fe0582003666585c2e9f8f7ceee)
+        ;
+
+        
+    
+    
+            circle_marker_2cb7fd165069c44baff1fb8030917dd6.bindTooltip(
+                `<div>
+                     平鎮 - AQI: 62
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c18b0670c2d0b7be1b3208702ae939f1 = L.circleMarker(
+                [24.86400048, 121.21645772],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_b52474e3f3ea07e3a9abc5747d5c0036 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_24b8606ca2587842e5476b327425c653 = $(`<div id="html_24b8606ca2587842e5476b327425c653" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">龍潭</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 桃園市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     63                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_b52474e3f3ea07e3a9abc5747d5c0036.setContent(html_24b8606ca2587842e5476b327425c653);
+            
+        
+
+        circle_marker_c18b0670c2d0b7be1b3208702ae939f1.bindPopup(popup_b52474e3f3ea07e3a9abc5747d5c0036)
+        ;
+
+        
+    
+    
+            circle_marker_c18b0670c2d0b7be1b3208702ae939f1.bindTooltip(
+                `<div>
+                     龍潭 - AQI: 63
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2220b9d2b3f0d712bc6389a2bc5d40cd = L.circleMarker(
+                [24.90009696, 121.03886894],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_08b643fe7965c68c6c95458aa58aee69 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_04e43ce9a6a3fbd41f4b560502c454c0 = $(`<div id="html_04e43ce9a6a3fbd41f4b560502c454c0" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">湖口</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 新竹縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     49                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_08b643fe7965c68c6c95458aa58aee69.setContent(html_04e43ce9a6a3fbd41f4b560502c454c0);
+            
+        
+
+        circle_marker_2220b9d2b3f0d712bc6389a2bc5d40cd.bindPopup(popup_08b643fe7965c68c6c95458aa58aee69)
+        ;
+
+        
+    
+    
+            circle_marker_2220b9d2b3f0d712bc6389a2bc5d40cd.bindTooltip(
+                `<div>
+                     湖口 - AQI: 49
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_291e419a4211cd6c3de2e86be6ab6a63 = L.circleMarker(
+                [24.74091408, 121.08895493],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_e70cd9118f1475281ab306753b6756b3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b4498bba78cf747cdd826d5a5962ce3c = $(`<div id="html_b4498bba78cf747cdd826d5a5962ce3c" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">竹東</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 新竹縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     54                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_e70cd9118f1475281ab306753b6756b3.setContent(html_b4498bba78cf747cdd826d5a5962ce3c);
+            
+        
+
+        circle_marker_291e419a4211cd6c3de2e86be6ab6a63.bindPopup(popup_e70cd9118f1475281ab306753b6756b3)
+        ;
+
+        
+    
+    
+            circle_marker_291e419a4211cd6c3de2e86be6ab6a63.bindTooltip(
+                `<div>
+                     竹東 - AQI: 54
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ad4648fd4374d2727a60aa7536c8b700 = L.circleMarker(
+                [24.8056356, 120.97236752],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_4e6bf41d345339603083a72f242a5bb7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_10c34c090aeeecbcfddaa950a63ce009 = $(`<div id="html_10c34c090aeeecbcfddaa950a63ce009" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">新竹</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 新竹市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     50                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_4e6bf41d345339603083a72f242a5bb7.setContent(html_10c34c090aeeecbcfddaa950a63ce009);
+            
+        
+
+        circle_marker_ad4648fd4374d2727a60aa7536c8b700.bindPopup(popup_4e6bf41d345339603083a72f242a5bb7)
+        ;
+
+        
+    
+    
+            circle_marker_ad4648fd4374d2727a60aa7536c8b700.bindTooltip(
+                `<div>
+                     新竹 - AQI: 50
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5f37129be355caccc7b450351b5e3486 = L.circleMarker(
+                [24.69690679, 120.89869286],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_261c6d11e373913ac890b2773358053f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_adcf9c8fdadabeb70a449f7d9523ba77 = $(`<div id="html_adcf9c8fdadabeb70a449f7d9523ba77" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">頭份</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 苗栗縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     41                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_261c6d11e373913ac890b2773358053f.setContent(html_adcf9c8fdadabeb70a449f7d9523ba77);
+            
+        
+
+        circle_marker_5f37129be355caccc7b450351b5e3486.bindPopup(popup_261c6d11e373913ac890b2773358053f)
+        ;
+
+        
+    
+    
+            circle_marker_5f37129be355caccc7b450351b5e3486.bindTooltip(
+                `<div>
+                     頭份 - AQI: 41
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_32f919ef65245727582608c5ac83abd1 = L.circleMarker(
+                [24.56499183, 120.82011468],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_75da0e6eff21f78f196d0af30348de83 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_aadf758b82fbd28fd46be3279f33a840 = $(`<div id="html_aadf758b82fbd28fd46be3279f33a840" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">苗栗</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 苗栗縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     55                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_75da0e6eff21f78f196d0af30348de83.setContent(html_aadf758b82fbd28fd46be3279f33a840);
+            
+        
+
+        circle_marker_32f919ef65245727582608c5ac83abd1.bindPopup(popup_75da0e6eff21f78f196d0af30348de83)
+        ;
+
+        
+    
+    
+            circle_marker_32f919ef65245727582608c5ac83abd1.bindTooltip(
+                `<div>
+                     苗栗 - AQI: 55
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8e0894aa318fc1c779fd515ff11f98ec = L.circleMarker(
+                [24.38248443, 120.75956754],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_beeefc9076f112f1ef6a4027111c1a07 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4908cb0c77b474ac29d7ad5e3a073367 = $(`<div id="html_4908cb0c77b474ac29d7ad5e3a073367" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">三義</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 苗栗縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     44                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_beeefc9076f112f1ef6a4027111c1a07.setContent(html_4908cb0c77b474ac29d7ad5e3a073367);
+            
+        
+
+        circle_marker_8e0894aa318fc1c779fd515ff11f98ec.bindPopup(popup_beeefc9076f112f1ef6a4027111c1a07)
+        ;
+
+        
+    
+    
+            circle_marker_8e0894aa318fc1c779fd515ff11f98ec.bindTooltip(
+                `<div>
+                     三義 - AQI: 44
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_baf251e43e72f955010441bd4df8e310 = L.circleMarker(
+                [24.25699731, 120.74252414],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_802c320d8877992bc419db118ae403d2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_876ef6063d9b4004d2e68ca8619517f3 = $(`<div id="html_876ef6063d9b4004d2e68ca8619517f3" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">豐原</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 臺中市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     44                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_802c320d8877992bc419db118ae403d2.setContent(html_876ef6063d9b4004d2e68ca8619517f3);
+            
+        
+
+        circle_marker_baf251e43e72f955010441bd4df8e310.bindPopup(popup_802c320d8877992bc419db118ae403d2)
+        ;
+
+        
+    
+    
+            circle_marker_baf251e43e72f955010441bd4df8e310.bindTooltip(
+                `<div>
+                     豐原 - AQI: 44
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fbccafbf1ade2c5f177e67996df4bab6 = L.circleMarker(
+                [24.225628, 120.568794],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_5c35577659d928334f8154fe8d75b398 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_52e3f2f6f8312aca9c63605daf884ba3 = $(`<div id="html_52e3f2f6f8312aca9c63605daf884ba3" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">沙鹿</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 臺中市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     47                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_5c35577659d928334f8154fe8d75b398.setContent(html_52e3f2f6f8312aca9c63605daf884ba3);
+            
+        
+
+        circle_marker_fbccafbf1ade2c5f177e67996df4bab6.bindPopup(popup_5c35577659d928334f8154fe8d75b398)
+        ;
+
+        
+    
+    
+            circle_marker_fbccafbf1ade2c5f177e67996df4bab6.bindTooltip(
+                `<div>
+                     沙鹿 - AQI: 47
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4eee533d2c63ae98f5d5b90f3738734f = L.circleMarker(
+                [24.09961111, 120.67844444],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_feee09d8872521a83ec30a366633b0d5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_67acd28a8947cbc814e48eac8b84448b = $(`<div id="html_67acd28a8947cbc814e48eac8b84448b" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">大里</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 臺中市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     50                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_feee09d8872521a83ec30a366633b0d5.setContent(html_67acd28a8947cbc814e48eac8b84448b);
+            
+        
+
+        circle_marker_4eee533d2c63ae98f5d5b90f3738734f.bindPopup(popup_feee09d8872521a83ec30a366633b0d5)
+        ;
+
+        
+    
+    
+            circle_marker_4eee533d2c63ae98f5d5b90f3738734f.bindTooltip(
+                `<div>
+                     大里 - AQI: 50
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_31a559ca3032397571ed16b08bcb6fe5 = L.circleMarker(
+                [24.151958, 120.641092],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_76d537fed06f93ee8a46899768bfb71b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_030bd4b266e8b6584d95b77cbba851af = $(`<div id="html_030bd4b266e8b6584d95b77cbba851af" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">忠明</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 臺中市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     45                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_76d537fed06f93ee8a46899768bfb71b.setContent(html_030bd4b266e8b6584d95b77cbba851af);
+            
+        
+
+        circle_marker_31a559ca3032397571ed16b08bcb6fe5.bindPopup(popup_76d537fed06f93ee8a46899768bfb71b)
+        ;
+
+        
+    
+    
+            circle_marker_31a559ca3032397571ed16b08bcb6fe5.bindTooltip(
+                `<div>
+                     忠明 - AQI: 45
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c3de9fd1ca40b8e44b834ebf83c418cb = L.circleMarker(
+                [24.162197, 120.616917],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_6e4f0a20f4537f2f168c458d5f4a9c52 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8f80d69037b83db0c9bccbca1f15cb7b = $(`<div id="html_8f80d69037b83db0c9bccbca1f15cb7b" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">西屯</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 臺中市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     49                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_6e4f0a20f4537f2f168c458d5f4a9c52.setContent(html_8f80d69037b83db0c9bccbca1f15cb7b);
+            
+        
+
+        circle_marker_c3de9fd1ca40b8e44b834ebf83c418cb.bindPopup(popup_6e4f0a20f4537f2f168c458d5f4a9c52)
+        ;
+
+        
+    
+    
+            circle_marker_c3de9fd1ca40b8e44b834ebf83c418cb.bindTooltip(
+                `<div>
+                     西屯 - AQI: 49
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b77fc3f7b7c5a315393d842328c485ca = L.circleMarker(
+                [24.066, 120.541519],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_2bfb0a581d6ea450a235d71d594e93ae = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2c701fc5580aec8a142739bf18d1003c = $(`<div id="html_2c701fc5580aec8a142739bf18d1003c" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">彰化</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 彰化縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     45                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_2bfb0a581d6ea450a235d71d594e93ae.setContent(html_2c701fc5580aec8a142739bf18d1003c);
+            
+        
+
+        circle_marker_b77fc3f7b7c5a315393d842328c485ca.bindPopup(popup_2bfb0a581d6ea450a235d71d594e93ae)
+        ;
+
+        
+    
+    
+            circle_marker_b77fc3f7b7c5a315393d842328c485ca.bindTooltip(
+                `<div>
+                     彰化 - AQI: 45
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8ea265a8c597e6d5c93fcdde8eecb5d7 = L.circleMarker(
+                [24.131672, 120.469061],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_2d345869092780594591cad5c9e7f4c8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9fbcded7476123ddf9a8ef830e8a59a6 = $(`<div id="html_9fbcded7476123ddf9a8ef830e8a59a6" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">線西</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 彰化縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     48                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_2d345869092780594591cad5c9e7f4c8.setContent(html_9fbcded7476123ddf9a8ef830e8a59a6);
+            
+        
+
+        circle_marker_8ea265a8c597e6d5c93fcdde8eecb5d7.bindPopup(popup_2d345869092780594591cad5c9e7f4c8)
+        ;
+
+        
+    
+    
+            circle_marker_8ea265a8c597e6d5c93fcdde8eecb5d7.bindTooltip(
+                `<div>
+                     線西 - AQI: 48
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_41fef605ea18ab7661143666c106f9cc = L.circleMarker(
+                [23.925175, 120.409653],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_fe999f7b9538a5c3b9d1cfcc5108c75d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0334dff61e8928dcbdcd06e78323e843 = $(`<div id="html_0334dff61e8928dcbdcd06e78323e843" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">二林</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 彰化縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     49                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_fe999f7b9538a5c3b9d1cfcc5108c75d.setContent(html_0334dff61e8928dcbdcd06e78323e843);
+            
+        
+
+        circle_marker_41fef605ea18ab7661143666c106f9cc.bindPopup(popup_fe999f7b9538a5c3b9d1cfcc5108c75d)
+        ;
+
+        
+    
+    
+            circle_marker_41fef605ea18ab7661143666c106f9cc.bindTooltip(
+                `<div>
+                     二林 - AQI: 49
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7f9a76c1b7cb1bd4731593a1182a977a = L.circleMarker(
+                [23.913, 120.685306],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_c4044f87bde35d8b56b0b375878051a2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b4868d7b1a6a3047c33341118bb1b510 = $(`<div id="html_b4868d7b1a6a3047c33341118bb1b510" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">南投</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 南投縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     52                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_c4044f87bde35d8b56b0b375878051a2.setContent(html_b4868d7b1a6a3047c33341118bb1b510);
+            
+        
+
+        circle_marker_7f9a76c1b7cb1bd4731593a1182a977a.bindPopup(popup_c4044f87bde35d8b56b0b375878051a2)
+        ;
+
+        
+    
+    
+            circle_marker_7f9a76c1b7cb1bd4731593a1182a977a.bindTooltip(
+                `<div>
+                     南投 - AQI: 52
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_66729b208e0f2a8d969662526ef71387 = L.circleMarker(
+                [23.711853, 120.544994],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_af6d1eaff31686d90ad7194acdbae1ee = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8577564d36b203d924d9ec1ce365df0d = $(`<div id="html_8577564d36b203d924d9ec1ce365df0d" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">斗六</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 雲林縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     47                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_af6d1eaff31686d90ad7194acdbae1ee.setContent(html_8577564d36b203d924d9ec1ce365df0d);
+            
+        
+
+        circle_marker_66729b208e0f2a8d969662526ef71387.bindPopup(popup_af6d1eaff31686d90ad7194acdbae1ee)
+        ;
+
+        
+    
+    
+            circle_marker_66729b208e0f2a8d969662526ef71387.bindTooltip(
+                `<div>
+                     斗六 - AQI: 47
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0d8671015efb29036a29a272c89c3ed0 = L.circleMarker(
+                [23.757547, 120.348742],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_de072967513c6f6c591b7b2e52d875c3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6b8a80efdd8db9c935815e3662f6e0ac = $(`<div id="html_6b8a80efdd8db9c935815e3662f6e0ac" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">崙背</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 雲林縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     49                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_de072967513c6f6c591b7b2e52d875c3.setContent(html_6b8a80efdd8db9c935815e3662f6e0ac);
+            
+        
+
+        circle_marker_0d8671015efb29036a29a272c89c3ed0.bindPopup(popup_de072967513c6f6c591b7b2e52d875c3)
+        ;
+
+        
+    
+    
+            circle_marker_0d8671015efb29036a29a272c89c3ed0.bindTooltip(
+                `<div>
+                     崙背 - AQI: 49
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e67741613974a242bea161506cec44b2 = L.circleMarker(
+                [23.554839, 120.345531],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_574d8a7c5d5fd46e6c7452e5cbb80ea4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_69788d428180f79e48f4f6b42029cc9c = $(`<div id="html_69788d428180f79e48f4f6b42029cc9c" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">新港</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 嘉義縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     47                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_574d8a7c5d5fd46e6c7452e5cbb80ea4.setContent(html_69788d428180f79e48f4f6b42029cc9c);
+            
+        
+
+        circle_marker_e67741613974a242bea161506cec44b2.bindPopup(popup_574d8a7c5d5fd46e6c7452e5cbb80ea4)
+        ;
+
+        
+    
+    
+            circle_marker_e67741613974a242bea161506cec44b2.bindTooltip(
+                `<div>
+                     新港 - AQI: 47
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f4239e0a41119328f44b7d1e63b99639 = L.circleMarker(
+                [23.46538, 120.2478],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_a494f3a7c960652e5ac2e49fbacbaac0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3d964a2e65514060e75430c48aebb9ce = $(`<div id="html_3d964a2e65514060e75430c48aebb9ce" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">朴子</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 嘉義縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     37                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_a494f3a7c960652e5ac2e49fbacbaac0.setContent(html_3d964a2e65514060e75430c48aebb9ce);
+            
+        
+
+        circle_marker_f4239e0a41119328f44b7d1e63b99639.bindPopup(popup_a494f3a7c960652e5ac2e49fbacbaac0)
+        ;
+
+        
+    
+    
+            circle_marker_f4239e0a41119328f44b7d1e63b99639.bindTooltip(
+                `<div>
+                     朴子 - AQI: 37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6442fc88252333e99b579ae0bfa6a098 = L.circleMarker(
+                [23.702175, 120.19933333],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_827841ada4a74857000eb8d8c2a67667 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ac4d25a2ed7a2935e00a6afcd4c7c3b6 = $(`<div id="html_ac4d25a2ed7a2935e00a6afcd4c7c3b6" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">臺西</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 雲林縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     34                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_827841ada4a74857000eb8d8c2a67667.setContent(html_ac4d25a2ed7a2935e00a6afcd4c7c3b6);
+            
+        
+
+        circle_marker_6442fc88252333e99b579ae0bfa6a098.bindPopup(popup_827841ada4a74857000eb8d8c2a67667)
+        ;
+
+        
+    
+    
+            circle_marker_6442fc88252333e99b579ae0bfa6a098.bindTooltip(
+                `<div>
+                     臺西 - AQI: 34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_24f1ddba92ff8accd0aa1e093337bd42 = L.circleMarker(
+                [23.46477865, 120.44125148],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_1880a5491b4b675ec003172f9b0cf128 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f34a1c052d6b26e46ae1c043cc9d8130 = $(`<div id="html_f34a1c052d6b26e46ae1c043cc9d8130" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">嘉義</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 嘉義市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     42                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_1880a5491b4b675ec003172f9b0cf128.setContent(html_f34a1c052d6b26e46ae1c043cc9d8130);
+            
+        
+
+        circle_marker_24f1ddba92ff8accd0aa1e093337bd42.bindPopup(popup_1880a5491b4b675ec003172f9b0cf128)
+        ;
+
+        
+    
+    
+            circle_marker_24f1ddba92ff8accd0aa1e093337bd42.bindTooltip(
+                `<div>
+                     嘉義 - AQI: 42
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_907ada5816b63d5ab1f918ca7ff3a519 = L.circleMarker(
+                [23.305633, 120.31725],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_5c7b0a1489e3c411f552161eb12d8873 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d751f45e7219049424f5a3d890ef1728 = $(`<div id="html_d751f45e7219049424f5a3d890ef1728" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">新營</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 臺南市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     44                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_5c7b0a1489e3c411f552161eb12d8873.setContent(html_d751f45e7219049424f5a3d890ef1728);
+            
+        
+
+        circle_marker_907ada5816b63d5ab1f918ca7ff3a519.bindPopup(popup_5c7b0a1489e3c411f552161eb12d8873)
+        ;
+
+        
+    
+    
+            circle_marker_907ada5816b63d5ab1f918ca7ff3a519.bindTooltip(
+                `<div>
+                     新營 - AQI: 44
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a92a5c151478b9d67e55c41f22acd833 = L.circleMarker(
+                [23.11337642, 120.29740529],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_39d1b12bb45cd856d4fceacf6712f904 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5614942987394cf28b09724b000fb717 = $(`<div id="html_5614942987394cf28b09724b000fb717" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">善化</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 臺南市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     35                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_39d1b12bb45cd856d4fceacf6712f904.setContent(html_5614942987394cf28b09724b000fb717);
+            
+        
+
+        circle_marker_a92a5c151478b9d67e55c41f22acd833.bindPopup(popup_39d1b12bb45cd856d4fceacf6712f904)
+        ;
+
+        
+    
+    
+            circle_marker_a92a5c151478b9d67e55c41f22acd833.bindTooltip(
+                `<div>
+                     善化 - AQI: 35
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_69e7b73d79610b58aad9a4655973c819 = L.circleMarker(
+                [23.048197, 120.2175],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_a0278c8dccfe4e212ac47dfd6910a6f7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_92931145d3360e7995ceffaa4856c95c = $(`<div id="html_92931145d3360e7995ceffaa4856c95c" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">安南</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 臺南市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     34                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_a0278c8dccfe4e212ac47dfd6910a6f7.setContent(html_92931145d3360e7995ceffaa4856c95c);
+            
+        
+
+        circle_marker_69e7b73d79610b58aad9a4655973c819.bindPopup(popup_a0278c8dccfe4e212ac47dfd6910a6f7)
+        ;
+
+        
+    
+    
+            circle_marker_69e7b73d79610b58aad9a4655973c819.bindTooltip(
+                `<div>
+                     安南 - AQI: 34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7d9c853a600635d28713da540562beaa = L.circleMarker(
+                [22.98928311, 120.21947897],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_fd9cbefa729d72994c3b41a52279a84b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f8d29e33413016034350c2ee4fe96ef4 = $(`<div id="html_f8d29e33413016034350c2ee4fe96ef4" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">臺南</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 臺南市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     32                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_fd9cbefa729d72994c3b41a52279a84b.setContent(html_f8d29e33413016034350c2ee4fe96ef4);
+            
+        
+
+        circle_marker_7d9c853a600635d28713da540562beaa.bindPopup(popup_fd9cbefa729d72994c3b41a52279a84b)
+        ;
+
+        
+    
+    
+            circle_marker_7d9c853a600635d28713da540562beaa.bindTooltip(
+                `<div>
+                     臺南 - AQI: 32
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_354d668288f78f72a89e9b16ef6442d8 = L.circleMarker(
+                [22.883583, 120.530542],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_1dc8eec1e7ccaedc8c4285bf51210bb4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4c14fe984fa20fbe4e8d62315a36a11f = $(`<div id="html_4c14fe984fa20fbe4e8d62315a36a11f" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">美濃</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 高雄市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     33                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_1dc8eec1e7ccaedc8c4285bf51210bb4.setContent(html_4c14fe984fa20fbe4e8d62315a36a11f);
+            
+        
+
+        circle_marker_354d668288f78f72a89e9b16ef6442d8.bindPopup(popup_1dc8eec1e7ccaedc8c4285bf51210bb4)
+        ;
+
+        
+    
+    
+            circle_marker_354d668288f78f72a89e9b16ef6442d8.bindTooltip(
+                `<div>
+                     美濃 - AQI: 33
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e6f4ad257c61bbd9dc2af528360781bf = L.circleMarker(
+                [22.757506, 120.305689],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_8b43c3dbd881695990f410a5d01f740e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f354cd2c8faf8fd7b051b7d7e7bbbb03 = $(`<div id="html_f354cd2c8faf8fd7b051b7d7e7bbbb03" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">橋頭</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 高雄市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     35                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_8b43c3dbd881695990f410a5d01f740e.setContent(html_f354cd2c8faf8fd7b051b7d7e7bbbb03);
+            
+        
+
+        circle_marker_e6f4ad257c61bbd9dc2af528360781bf.bindPopup(popup_8b43c3dbd881695990f410a5d01f740e)
+        ;
+
+        
+    
+    
+            circle_marker_e6f4ad257c61bbd9dc2af528360781bf.bindTooltip(
+                `<div>
+                     橋頭 - AQI: 35
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7ca3df919c5dcf66ad964c7539bb1e0b = L.circleMarker(
+                [22.689056, 120.332631],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_9fc6df6c1507adb02cb896d90d31bc84 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b5ce8ced462d26e6fb03bff504e887d7 = $(`<div id="html_b5ce8ced462d26e6fb03bff504e887d7" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">仁武</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 高雄市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     33                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_9fc6df6c1507adb02cb896d90d31bc84.setContent(html_b5ce8ced462d26e6fb03bff504e887d7);
+            
+        
+
+        circle_marker_7ca3df919c5dcf66ad964c7539bb1e0b.bindPopup(popup_9fc6df6c1507adb02cb896d90d31bc84)
+        ;
+
+        
+    
+    
+            circle_marker_7ca3df919c5dcf66ad964c7539bb1e0b.bindTooltip(
+                `<div>
+                     仁武 - AQI: 33
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_591d6ee483f89f78e901dd73afac085f = L.circleMarker(
+                [22.628126, 120.357422],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_fa90283af16c56a250f8c937c04da5f8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9d062690df758d7c877ba3d883dbe72a = $(`<div id="html_9d062690df758d7c877ba3d883dbe72a" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">鳳山</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 高雄市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     31                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_fa90283af16c56a250f8c937c04da5f8.setContent(html_9d062690df758d7c877ba3d883dbe72a);
+            
+        
+
+        circle_marker_591d6ee483f89f78e901dd73afac085f.bindPopup(popup_fa90283af16c56a250f8c937c04da5f8)
+        ;
+
+        
+    
+    
+            circle_marker_591d6ee483f89f78e901dd73afac085f.bindTooltip(
+                `<div>
+                     鳳山 - AQI: 31
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0aa754c163c16a1305e7a05d09232d15 = L.circleMarker(
+                [22.56413611, 120.425311],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_ebf1967dddd27495e19f41d95229ae18 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f9c7ee5051187a38f673b33abf3c021f = $(`<div id="html_f9c7ee5051187a38f673b33abf3c021f" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">大寮</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 高雄市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     35                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_ebf1967dddd27495e19f41d95229ae18.setContent(html_f9c7ee5051187a38f673b33abf3c021f);
+            
+        
+
+        circle_marker_0aa754c163c16a1305e7a05d09232d15.bindPopup(popup_ebf1967dddd27495e19f41d95229ae18)
+        ;
+
+        
+    
+    
+            circle_marker_0aa754c163c16a1305e7a05d09232d15.bindTooltip(
+                `<div>
+                     大寮 - AQI: 35
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e3b2fc71db97fd79dda42f5ca1935646 = L.circleMarker(
+                [22.4795, 120.41175],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_73bcd1a90e70c047c89e6be4f77035ec = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6bae32f6315ca7ccc5881d1658b1259d = $(`<div id="html_6bae32f6315ca7ccc5881d1658b1259d" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">林園</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 高雄市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     38                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_73bcd1a90e70c047c89e6be4f77035ec.setContent(html_6bae32f6315ca7ccc5881d1658b1259d);
+            
+        
+
+        circle_marker_e3b2fc71db97fd79dda42f5ca1935646.bindPopup(popup_73bcd1a90e70c047c89e6be4f77035ec)
+        ;
+
+        
+    
+    
+            circle_marker_e3b2fc71db97fd79dda42f5ca1935646.bindTooltip(
+                `<div>
+                     林園 - AQI: 38
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b5b543d894819ca423ac3dd3063d0d3e = L.circleMarker(
+                [22.733667, 120.328289],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_81ad66b29846f6312f2762733b5c6943 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e4d33f6b65aa58f6077e73128a97ed04 = $(`<div id="html_e4d33f6b65aa58f6077e73128a97ed04" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">楠梓</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 高雄市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     37                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_81ad66b29846f6312f2762733b5c6943.setContent(html_e4d33f6b65aa58f6077e73128a97ed04);
+            
+        
+
+        circle_marker_b5b543d894819ca423ac3dd3063d0d3e.bindPopup(popup_81ad66b29846f6312f2762733b5c6943)
+        ;
+
+        
+    
+    
+            circle_marker_b5b543d894819ca423ac3dd3063d0d3e.bindTooltip(
+                `<div>
+                     楠梓 - AQI: 37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3e767e9e2547717cc443c98244d7e742 = L.circleMarker(
+                [22.674861, 120.292917],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_72f0cd74325a06308c149bf7ad6ebf69 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3ea7056c66d3674e2d9572fcf8862a4c = $(`<div id="html_3ea7056c66d3674e2d9572fcf8862a4c" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">左營</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 高雄市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     30                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_72f0cd74325a06308c149bf7ad6ebf69.setContent(html_3ea7056c66d3674e2d9572fcf8862a4c);
+            
+        
+
+        circle_marker_3e767e9e2547717cc443c98244d7e742.bindPopup(popup_72f0cd74325a06308c149bf7ad6ebf69)
+        ;
+
+        
+    
+    
+            circle_marker_3e767e9e2547717cc443c98244d7e742.bindTooltip(
+                `<div>
+                     左營 - AQI: 30
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f50bc97a6c8eedcaea4810f7b4c15be4 = L.circleMarker(
+                [22.63390278, 120.28676111],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_ae233a4406553db6fd7c8c8bdd13272d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_234cdfe39f8cb84138452bf8454598db = $(`<div id="html_234cdfe39f8cb84138452bf8454598db" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">前金</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 高雄市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     26                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_ae233a4406553db6fd7c8c8bdd13272d.setContent(html_234cdfe39f8cb84138452bf8454598db);
+            
+        
+
+        circle_marker_f50bc97a6c8eedcaea4810f7b4c15be4.bindPopup(popup_ae233a4406553db6fd7c8c8bdd13272d)
+        ;
+
+        
+    
+    
+            circle_marker_f50bc97a6c8eedcaea4810f7b4c15be4.bindTooltip(
+                `<div>
+                     前金 - AQI: 26
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ac82969200649110788421ea9fb0f3fa = L.circleMarker(
+                [22.6044507, 120.30833356],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_61f6de0b9ea6574009f396494a5107e5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c3108ee2d2457e42905627ea228274bc = $(`<div id="html_c3108ee2d2457e42905627ea228274bc" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">前鎮</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 高雄市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     29                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_61f6de0b9ea6574009f396494a5107e5.setContent(html_c3108ee2d2457e42905627ea228274bc);
+            
+        
+
+        circle_marker_ac82969200649110788421ea9fb0f3fa.bindPopup(popup_61f6de0b9ea6574009f396494a5107e5)
+        ;
+
+        
+    
+    
+            circle_marker_ac82969200649110788421ea9fb0f3fa.bindTooltip(
+                `<div>
+                     前鎮 - AQI: 29
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_53cfc5b915ad409a08c7911f2f99f5f1 = L.circleMarker(
+                [22.565833, 120.337736],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_1df15ea3a578247bd49adc70bd5b26ea = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d5702d24ee78e669084c0243e9f324c7 = $(`<div id="html_d5702d24ee78e669084c0243e9f324c7" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">小港</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 高雄市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     37                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_1df15ea3a578247bd49adc70bd5b26ea.setContent(html_d5702d24ee78e669084c0243e9f324c7);
+            
+        
+
+        circle_marker_53cfc5b915ad409a08c7911f2f99f5f1.bindPopup(popup_1df15ea3a578247bd49adc70bd5b26ea)
+        ;
+
+        
+    
+    
+            circle_marker_53cfc5b915ad409a08c7911f2f99f5f1.bindTooltip(
+                `<div>
+                     小港 - AQI: 37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_16c2d062f6a0cbcc323fcf76238586f8 = L.circleMarker(
+                [22.673081, 120.488033],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_9b2a77b181da426be0109e0a1e849bd9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_34d3373d235c9b8e5b98d092383a04cb = $(`<div id="html_34d3373d235c9b8e5b98d092383a04cb" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">屏東</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 屏東縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     43                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_9b2a77b181da426be0109e0a1e849bd9.setContent(html_34d3373d235c9b8e5b98d092383a04cb);
+            
+        
+
+        circle_marker_16c2d062f6a0cbcc323fcf76238586f8.bindPopup(popup_9b2a77b181da426be0109e0a1e849bd9)
+        ;
+
+        
+    
+    
+            circle_marker_16c2d062f6a0cbcc323fcf76238586f8.bindTooltip(
+                `<div>
+                     屏東 - AQI: 43
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_764ba988fd160b4a06b00237be9e3d58 = L.circleMarker(
+                [22.523108, 120.561175],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_96a754d662fb356e9b06ea2f04f2ae46 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_985fc21140e59596b3d3aa96464326fa = $(`<div id="html_985fc21140e59596b3d3aa96464326fa" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">潮州</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 屏東縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     45                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_96a754d662fb356e9b06ea2f04f2ae46.setContent(html_985fc21140e59596b3d3aa96464326fa);
+            
+        
+
+        circle_marker_764ba988fd160b4a06b00237be9e3d58.bindPopup(popup_96a754d662fb356e9b06ea2f04f2ae46)
+        ;
+
+        
+    
+    
+            circle_marker_764ba988fd160b4a06b00237be9e3d58.bindTooltip(
+                `<div>
+                     潮州 - AQI: 45
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f41af9c876547cbfe85c3456cccc5585 = L.circleMarker(
+                [21.958069, 120.788928],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_4154d116aebe43713be0e6792693670d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d8aea2de2747ccaf9595658c250b7bc3 = $(`<div id="html_d8aea2de2747ccaf9595658c250b7bc3" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">恆春</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 屏東縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     26                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_4154d116aebe43713be0e6792693670d.setContent(html_d8aea2de2747ccaf9595658c250b7bc3);
+            
+        
+
+        circle_marker_f41af9c876547cbfe85c3456cccc5585.bindPopup(popup_4154d116aebe43713be0e6792693670d)
+        ;
+
+        
+    
+    
+            circle_marker_f41af9c876547cbfe85c3456cccc5585.bindTooltip(
+                `<div>
+                     恆春 - AQI: 26
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a3a1bfe98649f08d42625b6e5320d625 = L.circleMarker(
+                [22.755358, 121.15045],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_c8cfd5cf4030ccb0418c149c373b8c79 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1a7091891047999776ec9aba432e7d00 = $(`<div id="html_1a7091891047999776ec9aba432e7d00" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">臺東</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 臺東縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     40                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_c8cfd5cf4030ccb0418c149c373b8c79.setContent(html_1a7091891047999776ec9aba432e7d00);
+            
+        
+
+        circle_marker_a3a1bfe98649f08d42625b6e5320d625.bindPopup(popup_c8cfd5cf4030ccb0418c149c373b8c79)
+        ;
+
+        
+    
+    
+            circle_marker_a3a1bfe98649f08d42625b6e5320d625.bindTooltip(
+                `<div>
+                     臺東 - AQI: 40
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6442754e0ebc2fc98803b397ee400688 = L.circleMarker(
+                [23.971306, 121.599769],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_6736d82f2e3d35bfdd62dbf9904a0c12 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7f5b50c2d486b54f75f0c74451797813 = $(`<div id="html_7f5b50c2d486b54f75f0c74451797813" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">花蓮</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 花蓮縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     43                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_6736d82f2e3d35bfdd62dbf9904a0c12.setContent(html_7f5b50c2d486b54f75f0c74451797813);
+            
+        
+
+        circle_marker_6442754e0ebc2fc98803b397ee400688.bindPopup(popup_6736d82f2e3d35bfdd62dbf9904a0c12)
+        ;
+
+        
+    
+    
+            circle_marker_6442754e0ebc2fc98803b397ee400688.bindTooltip(
+                `<div>
+                     花蓮 - AQI: 43
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d98c55e2bd71b24b151d1a1227daafc7 = L.circleMarker(
+                [25.182722, 121.529583],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_75406e2f331f9f86d5a97d7569d8510f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1b52239ce057080443336be47162991d = $(`<div id="html_1b52239ce057080443336be47162991d" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">陽明</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 臺北市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     22                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_75406e2f331f9f86d5a97d7569d8510f.setContent(html_1b52239ce057080443336be47162991d);
+            
+        
+
+        circle_marker_d98c55e2bd71b24b151d1a1227daafc7.bindPopup(popup_75406e2f331f9f86d5a97d7569d8510f)
+        ;
+
+        
+    
+    
+            circle_marker_d98c55e2bd71b24b151d1a1227daafc7.bindTooltip(
+                `<div>
+                     陽明 - AQI: 22
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0ba76bcce9d1cd4b69abc9ab5c2c202f = L.circleMarker(
+                [24.747917, 121.746394],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_a0d688fc17a4fae782bdaaf5e7332d4e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0ac20fc85ebeebd1faa6c499b539e06b = $(`<div id="html_0ac20fc85ebeebd1faa6c499b539e06b" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">宜蘭</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 宜蘭縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     44                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_a0d688fc17a4fae782bdaaf5e7332d4e.setContent(html_0ac20fc85ebeebd1faa6c499b539e06b);
+            
+        
+
+        circle_marker_0ba76bcce9d1cd4b69abc9ab5c2c202f.bindPopup(popup_a0d688fc17a4fae782bdaaf5e7332d4e)
+        ;
+
+        
+    
+    
+            circle_marker_0ba76bcce9d1cd4b69abc9ab5c2c202f.bindTooltip(
+                `<div>
+                     宜蘭 - AQI: 44
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4f59203f280889b7dd87d1ec1f202f48 = L.circleMarker(
+                [24.632203, 121.792928],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_d54eedd9530f452cbac885580035f20b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9157fbeedacbf8682e1730636d38e81d = $(`<div id="html_9157fbeedacbf8682e1730636d38e81d" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">冬山</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 宜蘭縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     55                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_d54eedd9530f452cbac885580035f20b.setContent(html_9157fbeedacbf8682e1730636d38e81d);
+            
+        
+
+        circle_marker_4f59203f280889b7dd87d1ec1f202f48.bindPopup(popup_d54eedd9530f452cbac885580035f20b)
+        ;
+
+        
+    
+    
+            circle_marker_4f59203f280889b7dd87d1ec1f202f48.bindTooltip(
+                `<div>
+                     冬山 - AQI: 55
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bc5f0c78a825328c8f2e07db2e372a7e = L.circleMarker(
+                [25.072611, 121.493806],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_38c25e541cbc4e4025c3162319ad911e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_43e08c6ecead9d3ab86f69e9c6194e3c = $(`<div id="html_43e08c6ecead9d3ab86f69e9c6194e3c" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">三重</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 新北市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     57                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_38c25e541cbc4e4025c3162319ad911e.setContent(html_43e08c6ecead9d3ab86f69e9c6194e3c);
+            
+        
+
+        circle_marker_bc5f0c78a825328c8f2e07db2e372a7e.bindPopup(popup_38c25e541cbc4e4025c3162319ad911e)
+        ;
+
+        
+    
+    
+            circle_marker_bc5f0c78a825328c8f2e07db2e372a7e.bindTooltip(
+                `<div>
+                     三重 - AQI: 57
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2fa30dd2bfc0e7bd2b6ffa8d155311c0 = L.circleMarker(
+                [24.953278, 121.221667],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_68f774d632bc6668efc25b95585c637d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_032dd865a1125c09a9190a75f299f6ff = $(`<div id="html_032dd865a1125c09a9190a75f299f6ff" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">中壢</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 桃園市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     67                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_68f774d632bc6668efc25b95585c637d.setContent(html_032dd865a1125c09a9190a75f299f6ff);
+            
+        
+
+        circle_marker_2fa30dd2bfc0e7bd2b6ffa8d155311c0.bindPopup(popup_68f774d632bc6668efc25b95585c637d)
+        ;
+
+        
+    
+    
+            circle_marker_2fa30dd2bfc0e7bd2b6ffa8d155311c0.bindTooltip(
+                `<div>
+                     中壢 - AQI: 67
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9367d6b1008ae22239782539d01c73a2 = L.circleMarker(
+                [23.756389, 120.677306],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_197daa735a8f6fe1af1ae5579d1caf88 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_decd5f4d06222af02707f70b08fca9e8 = $(`<div id="html_decd5f4d06222af02707f70b08fca9e8" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">竹山</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 南投縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     58                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_197daa735a8f6fe1af1ae5579d1caf88.setContent(html_decd5f4d06222af02707f70b08fca9e8);
+            
+        
+
+        circle_marker_9367d6b1008ae22239782539d01c73a2.bindPopup(popup_197daa735a8f6fe1af1ae5579d1caf88)
+        ;
+
+        
+    
+    
+            circle_marker_9367d6b1008ae22239782539d01c73a2.bindTooltip(
+                `<div>
+                     竹山 - AQI: 58
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7bf03db30e97692a7071925c5e1cc4fa = L.circleMarker(
+                [25.017, 121.516306],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_428178f710983a9a9873a2537de365ac = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4a0f63e7f89ef37217e45900cd113499 = $(`<div id="html_4a0f63e7f89ef37217e45900cd113499" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">永和</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 新北市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     58                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_428178f710983a9a9873a2537de365ac.setContent(html_4a0f63e7f89ef37217e45900cd113499);
+            
+        
+
+        circle_marker_7bf03db30e97692a7071925c5e1cc4fa.bindPopup(popup_428178f710983a9a9873a2537de365ac)
+        ;
+
+        
+    
+    
+            circle_marker_7bf03db30e97692a7071925c5e1cc4fa.bindTooltip(
+                `<div>
+                     永和 - AQI: 58
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3f04c0c5757f69da6d7913a6539e53ef = L.circleMarker(
+                [22.608711, 120.312017],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_67d1378e4450fd5f53247d256b89f1ca = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bfc44cd66cfc9ff72f7032050c71149e = $(`<div id="html_bfc44cd66cfc9ff72f7032050c71149e" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">復興</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 高雄市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     28                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_67d1378e4450fd5f53247d256b89f1ca.setContent(html_bfc44cd66cfc9ff72f7032050c71149e);
+            
+        
+
+        circle_marker_3f04c0c5757f69da6d7913a6539e53ef.bindPopup(popup_67d1378e4450fd5f53247d256b89f1ca)
+        ;
+
+        
+    
+    
+            circle_marker_3f04c0c5757f69da6d7913a6539e53ef.bindTooltip(
+                `<div>
+                     復興 - AQI: 28
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e6ae6b7444619459a8ab4f7396137598 = L.circleMarker(
+                [23.968842, 120.967903],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_29505e4e3aef16afb5ab816ca5f47d5d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4d54181534cf13af29a10795972871ae = $(`<div id="html_4d54181534cf13af29a10795972871ae" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">埔里</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 南投縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     44                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_29505e4e3aef16afb5ab816ca5f47d5d.setContent(html_4d54181534cf13af29a10795972871ae);
+            
+        
+
+        circle_marker_e6ae6b7444619459a8ab4f7396137598.bindPopup(popup_29505e4e3aef16afb5ab816ca5f47d5d)
+        ;
+
+        
+    
+    
+            circle_marker_e6ae6b7444619459a8ab4f7396137598.bindTooltip(
+                `<div>
+                     埔里 - AQI: 44
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7c83b8ef5f0981e708b94e2a8a560712 = L.circleMarker(
+                [26.153736, 119.952724],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_4b939fa61fc3adb71626440c0162bd33 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_62ad2c41ee255c3f8697fb15d33a9222 = $(`<div id="html_62ad2c41ee255c3f8697fb15d33a9222" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">馬祖</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 連江縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     86                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_4b939fa61fc3adb71626440c0162bd33.setContent(html_62ad2c41ee255c3f8697fb15d33a9222);
+            
+        
+
+        circle_marker_7c83b8ef5f0981e708b94e2a8a560712.bindPopup(popup_4b939fa61fc3adb71626440c0162bd33)
+        ;
+
+        
+    
+    
+            circle_marker_7c83b8ef5f0981e708b94e2a8a560712.bindTooltip(
+                `<div>
+                     馬祖 - AQI: 86
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_56cd1c01b632cf9edc70e22a24a3abc3 = L.circleMarker(
+                [24.432133, 118.312256],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_3e812baf9b7956102519469c4043d199 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6a7a4a6a59937afcd60f226ed55304b9 = $(`<div id="html_6a7a4a6a59937afcd60f226ed55304b9" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">金門</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 金門縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     58                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_3e812baf9b7956102519469c4043d199.setContent(html_6a7a4a6a59937afcd60f226ed55304b9);
+            
+        
+
+        circle_marker_56cd1c01b632cf9edc70e22a24a3abc3.bindPopup(popup_3e812baf9b7956102519469c4043d199)
+        ;
+
+        
+    
+    
+            circle_marker_56cd1c01b632cf9edc70e22a24a3abc3.bindTooltip(
+                `<div>
+                     金門 - AQI: 58
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f090c5e91eb518663e82aa668b2b40fa = L.circleMarker(
+                [23.569031, 119.566158],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_b3d25358d7035821ea466f33381d5d1f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9d96146bee43d977e5a67eced9b2fe26 = $(`<div id="html_9d96146bee43d977e5a67eced9b2fe26" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">馬公</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 澎湖縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     32                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_b3d25358d7035821ea466f33381d5d1f.setContent(html_9d96146bee43d977e5a67eced9b2fe26);
+            
+        
+
+        circle_marker_f090c5e91eb518663e82aa668b2b40fa.bindPopup(popup_b3d25358d7035821ea466f33381d5d1f)
+        ;
+
+        
+    
+    
+            circle_marker_f090c5e91eb518663e82aa668b2b40fa.bindTooltip(
+                `<div>
+                     馬公 - AQI: 32
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1536b72835061647f324e7799add236f = L.circleMarker(
+                [23.045083, 121.161933],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_25a6352510dce75485c92de31581d177 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_878d16af56070808b621d159254c901e = $(`<div id="html_878d16af56070808b621d159254c901e" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">關山</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 臺東縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     33                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_25a6352510dce75485c92de31581d177.setContent(html_878d16af56070808b621d159254c901e);
+            
+        
+
+        circle_marker_1536b72835061647f324e7799add236f.bindPopup(popup_25a6352510dce75485c92de31581d177)
+        ;
+
+        
+    
+    
+            circle_marker_1536b72835061647f324e7799add236f.bindTooltip(
+                `<div>
+                     關山 - AQI: 33
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1e26c2e4644b5acfb9553e2658f6c3cb = L.circleMarker(
+                [23.753506, 120.251825],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_4d8ac9df475e446daac6aea6016efff6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_dd0dfd8146ceb5dbf9e02a8c9ee6948e = $(`<div id="html_dd0dfd8146ceb5dbf9e02a8c9ee6948e" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">麥寮</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 雲林縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     46                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_4d8ac9df475e446daac6aea6016efff6.setContent(html_dd0dfd8146ceb5dbf9e02a8c9ee6948e);
+            
+        
+
+        circle_marker_1e26c2e4644b5acfb9553e2658f6c3cb.bindPopup(popup_4d8ac9df475e446daac6aea6016efff6)
+        ;
+
+        
+    
+    
+            circle_marker_1e26c2e4644b5acfb9553e2658f6c3cb.bindTooltip(
+                `<div>
+                     麥寮 - AQI: 46
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ae6bcf40bbf0a536e2c34f9d70774700 = L.circleMarker(
+                [25.29681695, 121.53656894],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_d4e0665c84a6512cb61bd145e0bcbd9c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_28942cd9acefa4259d1b1a0a70cec4e0 = $(`<div id="html_28942cd9acefa4259d1b1a0a70cec4e0" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">富貴角</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 新北市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     45                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_d4e0665c84a6512cb61bd145e0bcbd9c.setContent(html_28942cd9acefa4259d1b1a0a70cec4e0);
+            
+        
+
+        circle_marker_ae6bcf40bbf0a536e2c34f9d70774700.bindPopup(popup_d4e0665c84a6512cb61bd145e0bcbd9c)
+        ;
+
+        
+    
+    
+            circle_marker_ae6bcf40bbf0a536e2c34f9d70774700.bindTooltip(
+                `<div>
+                     富貴角 - AQI: 45
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0329526616c78259e3f9c254b3965e96 = L.circleMarker(
+                [23.85493056, 120.26964167],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_aeb68e1ad077a1cf1621eb1f37906fc9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e2d04101982ea88009582b9a3b846df9 = $(`<div id="html_e2d04101982ea88009582b9a3b846df9" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">大城</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 彰化縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     37                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_aeb68e1ad077a1cf1621eb1f37906fc9.setContent(html_e2d04101982ea88009582b9a3b846df9);
+            
+        
+
+        circle_marker_0329526616c78259e3f9c254b3965e96.bindPopup(popup_aeb68e1ad077a1cf1621eb1f37906fc9)
+        ;
+
+        
+    
+    
+            circle_marker_0329526616c78259e3f9c254b3965e96.bindTooltip(
+                `<div>
+                     大城 - AQI: 37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9059178ee78343c18521998d77e7cb23 = L.circleMarker(
+                [24.1589, 120.6567111],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_9ae159ab5dab1d3caee8bd40e4aaf16b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e87f39af8e90863b1297a3563152d4c1 = $(`<div id="html_e87f39af8e90863b1297a3563152d4c1" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">臺灣大道</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 臺中市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     53                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_9ae159ab5dab1d3caee8bd40e4aaf16b.setContent(html_e87f39af8e90863b1297a3563152d4c1);
+            
+        
+
+        circle_marker_9059178ee78343c18521998d77e7cb23.bindPopup(popup_9ae159ab5dab1d3caee8bd40e4aaf16b)
+        ;
+
+        
+    
+    
+            circle_marker_9059178ee78343c18521998d77e7cb23.bindTooltip(
+                `<div>
+                     臺灣大道 - AQI: 53
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_386d58d747dddebac1d460ee80979798 = L.circleMarker(
+                [23.9615945, 120.5631893],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_30201751e81891326ebc2e4066ce6b45 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9748a342821b9623bbad6f6793576737 = $(`<div id="html_9748a342821b9623bbad6f6793576737" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">員林</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 彰化縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     44                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_30201751e81891326ebc2e4066ce6b45.setContent(html_9748a342821b9623bbad6f6793576737);
+            
+        
+
+        circle_marker_386d58d747dddebac1d460ee80979798.bindPopup(popup_30201751e81891326ebc2e4066ce6b45)
+        ;
+
+        
+    
+    
+            circle_marker_386d58d747dddebac1d460ee80979798.bindTooltip(
+                `<div>
+                     員林 - AQI: 44
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6a3fd700d85b602a5d6171cada3325b6 = L.circleMarker(
+                [22.98522502, 120.22216042],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_56b8a107ee007af193a4d4e0159873a0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2c25bd3b999d4662457c14f89d2b324c = $(`<div id="html_2c25bd3b999d4662457c14f89d2b324c" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">林森</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 臺南市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     40                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_56b8a107ee007af193a4d4e0159873a0.setContent(html_2c25bd3b999d4662457c14f89d2b324c);
+            
+        
+
+        circle_marker_6a3fd700d85b602a5d6171cada3325b6.bindPopup(popup_56b8a107ee007af193a4d4e0159873a0)
+        ;
+
+        
+    
+    
+            circle_marker_6a3fd700d85b602a5d6171cada3325b6.bindTooltip(
+                `<div>
+                     林森 - AQI: 40
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_02dc8ead2a6427bc360086241c4fbc4f = L.circleMarker(
+                [23.71867609, 120.7944772],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_d6aa923d479f2ab6b1901664ee64045b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_404ea13278d6338877ab2f0372fe0339 = $(`<div id="html_404ea13278d6338877ab2f0372fe0339" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">南投（鹿谷）</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 南投縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     49                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_d6aa923d479f2ab6b1901664ee64045b.setContent(html_404ea13278d6338877ab2f0372fe0339);
+            
+        
+
+        circle_marker_02dc8ead2a6427bc360086241c4fbc4f.bindPopup(popup_d6aa923d479f2ab6b1901664ee64045b)
+        ;
+
+        
+    
+    
+            circle_marker_02dc8ead2a6427bc360086241c4fbc4f.bindTooltip(
+                `<div>
+                     南投（鹿谷） - AQI: 49
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4fcfde0d9f92de1c486bcc46bfff362f = L.circleMarker(
+                [22.35222, 120.37722],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_098b2a514e878ba64a90601b0b4b8d4c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e59e6313f67dafe8211548dd9d62c76b = $(`<div id="html_e59e6313f67dafe8211548dd9d62c76b" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">屏東（琉球）</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 屏東縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     28                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_098b2a514e878ba64a90601b0b4b8d4c.setContent(html_e59e6313f67dafe8211548dd9d62c76b);
+            
+        
+
+        circle_marker_4fcfde0d9f92de1c486bcc46bfff362f.bindPopup(popup_098b2a514e878ba64a90601b0b4b8d4c)
+        ;
+
+        
+    
+    
+            circle_marker_4fcfde0d9f92de1c486bcc46bfff362f.bindTooltip(
+                `<div>
+                     屏東（琉球） - AQI: 28
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f8d6397a41b3ed237fc8c1718435445e = L.circleMarker(
+                [24.94902778, 121.38352778],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFFF00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_7190744d1dae79a97292c248398df0dd = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a5ef9b24e1f08d4a2889967b696042c5 = $(`<div id="html_a5ef9b24e1f08d4a2889967b696042c5" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">新北（樹林）</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 新北市</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #FFFF00; font-weight: bold; font-size: 16px;">                     56                 </span>                 <span style="color: #666;">(普通)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_7190744d1dae79a97292c248398df0dd.setContent(html_a5ef9b24e1f08d4a2889967b696042c5);
+            
+        
+
+        circle_marker_f8d6397a41b3ed237fc8c1718435445e.bindPopup(popup_7190744d1dae79a97292c248398df0dd)
+        ;
+
+        
+    
+    
+            circle_marker_f8d6397a41b3ed237fc8c1718435445e.bindTooltip(
+                `<div>
+                     新北（樹林） - AQI: 56
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a88a7f5512a968e7bdfd54e34d21f19a = L.circleMarker(
+                [22.260899, 120.651472],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00E400", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+    
+        var popup_1ce91a5f0a96e109c9e83b77a8c7b65e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8236715c3cdf1ef9378c2df1e6953cb6 = $(`<div id="html_8236715c3cdf1ef9378c2df1e6953cb6" style="width: 100.0%; height: 100.0%;">         <div style="font-size: 14px; min-width: 200px;">             <h4 style="margin: 5px 0; color: #333;">屏東（枋山）</h4>             <p style="margin: 3px 0;"><b>所在地:</b> 屏東縣</p>             <p style="margin: 3px 0;"><b>即時 AQI:</b>                  <span style="color: #00E400; font-weight: bold; font-size: 16px;">                     43                 </span>                 <span style="color: #666;">(良好)</span>             </p>             <p style="margin: 3px 0; font-size: 12px; color: #666;">                 更新時間: 2026/03/02 20:00:00             </p>         </div>         </div>`)[0];
+                popup_1ce91a5f0a96e109c9e83b77a8c7b65e.setContent(html_8236715c3cdf1ef9378c2df1e6953cb6);
+            
+        
+
+        circle_marker_a88a7f5512a968e7bdfd54e34d21f19a.bindPopup(popup_1ce91a5f0a96e109c9e83b77a8c7b65e)
+        ;
+
+        
+    
+    
+            circle_marker_a88a7f5512a968e7bdfd54e34d21f19a.bindTooltip(
+                `<div>
+                     屏東（枋山） - AQI: 43
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var heat_map_8e781e2f504f01cf9301bd1a6a390f6e = L.heatLayer(
+                [[25.129167, 121.760056, 40], [25.06624, 121.64081, 52], [24.977222, 121.537778, 58], [24.982528, 121.451861, 52], [25.012972, 121.458667, 61], [25.037972, 121.4325, 53], [25.06895, 121.481028, 55], [25.07798949, 121.36548982, 40], [25.1645, 121.449239, 47], [25.10334003, 121.51666356, 40], [25.062361, 121.526528, 65], [25.046503, 121.507972, 54], [25.020608, 121.529556, 46], [25.05, 121.578611, 59], [25.06331455, 121.51342074, 59], [24.9947107, 121.30500531, 60], [25.06100357, 121.20251473, 41], [25.03556747, 121.08283092, 44], [24.952786, 121.203986, 62], [24.86400048, 121.21645772, 63], [24.90009696, 121.03886894, 49], [24.74091408, 121.08895493, 54], [24.8056356, 120.97236752, 50], [24.69690679, 120.89869286, 41], [24.56499183, 120.82011468, 55], [24.38248443, 120.75956754, 44], [24.25699731, 120.74252414, 44], [24.225628, 120.568794, 47], [24.09961111, 120.67844444, 50], [24.151958, 120.641092, 45], [24.162197, 120.616917, 49], [24.066, 120.541519, 45], [24.131672, 120.469061, 48], [23.925175, 120.409653, 49], [23.913, 120.685306, 52], [23.711853, 120.544994, 47], [23.757547, 120.348742, 49], [23.554839, 120.345531, 47], [23.46538, 120.2478, 37], [23.702175, 120.19933333, 34], [23.46477865, 120.44125148, 42], [23.305633, 120.31725, 44], [23.11337642, 120.29740529, 35], [23.048197, 120.2175, 34], [22.98928311, 120.21947897, 32], [22.883583, 120.530542, 33], [22.757506, 120.305689, 35], [22.689056, 120.332631, 33], [22.628126, 120.357422, 31], [22.56413611, 120.425311, 35], [22.4795, 120.41175, 38], [22.733667, 120.328289, 37], [22.674861, 120.292917, 30], [22.63390278, 120.28676111, 26], [22.6044507, 120.30833356, 29], [22.565833, 120.337736, 37], [22.673081, 120.488033, 43], [22.523108, 120.561175, 45], [21.958069, 120.788928, 26], [22.755358, 121.15045, 40], [23.971306, 121.599769, 43], [25.182722, 121.529583, 22], [24.747917, 121.746394, 44], [24.632203, 121.792928, 55], [25.072611, 121.493806, 57], [24.953278, 121.221667, 67], [23.756389, 120.677306, 58], [25.017, 121.516306, 58], [22.608711, 120.312017, 28], [23.968842, 120.967903, 44], [26.153736, 119.952724, 86], [24.432133, 118.312256, 58], [23.569031, 119.566158, 32], [23.045083, 121.161933, 33], [23.753506, 120.251825, 46], [25.29681695, 121.53656894, 45], [23.85493056, 120.26964167, 37], [24.1589, 120.6567111, 53], [23.9615945, 120.5631893, 44], [22.98522502, 120.22216042, 40], [23.71867609, 120.7944772, 49], [22.35222, 120.37722, 28], [24.94902778, 121.38352778, 56], [22.260899, 120.651472, 43]],
+                {
+  "minOpacity": 0.4,
+  "maxZoom": 18,
+  "radius": 25,
+  "blur": 15,
+  "gradient": {
+  0.3: "#00E400",
+  0.6: "#FFFF00",
+  1.0: "#FF0000",
+},
+}
+            );
+        
+    
+            heat_map_8e781e2f504f01cf9301bd1a6a390f6e.addTo(map_c352abdb9f6924f6644ce37fe14abe51);
+        
+</script>
+</html>
